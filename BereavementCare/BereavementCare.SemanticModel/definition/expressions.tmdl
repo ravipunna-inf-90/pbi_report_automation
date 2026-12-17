@@ -1,0 +1,5 @@
+expression DataFolder = "D:\POC\PBI_Automation\Data_R_model" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 08284c67-2515-569b-9ac9-673decc348d8
+
+	annotation PBI_ResultType = Text
+

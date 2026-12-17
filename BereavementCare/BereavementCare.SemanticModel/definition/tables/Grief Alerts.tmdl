@@ -1,0 +1,134 @@
+/// Fact table from grief_alerts
+table 'Grief Alerts'
+	lineageTag: 1d2b7494-4a35-5017-8850-a94aa85c3478
+
+	/// Number of rows in Grief Alerts.
+	measure 'Grief Alert Count' = COUNTROWS('Grief Alerts') + 0
+		formatString: #,0
+		displayFolder: KPIs/Executive Summary
+		lineageTag: 51fc9720-48c3-5c45-85a3-7e0dfb16bd2f
+
+	/// Number of Grief Alerts rows where Status = 'open'.
+	measure 'Open Grief Alerts' = CALCULATE(COUNTROWS('Grief Alerts'), 'Grief Alerts'[Status] = "open") + 0
+		formatString: #,0
+		displayFolder: KPIs/Executive Summary
+		lineageTag: 8768fa6b-bf83-5079-8ad0-23227d3d98f4
+
+	column 'Alert Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2c362ad-2283-59e2-a07d-f5944f249751
+		summarizeBy: none
+		sourceColumn: alert_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Patient Id [PII/PHI: mrn - hidden, masked before any AI step]
+	column 'Patient Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a7adb8f-6b75-53ab-bd5f-dc14030c69ed
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Family Member Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac027f6c-f390-54d8-b3e9-78ff8ff8d8b8
+		summarizeBy: none
+		sourceColumn: family_member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Flagged Date'
+		dataType: string
+		lineageTag: 1e47885f-474b-58bb-a299-99d52c22d8e9
+		summarizeBy: none
+		sourceColumn: flagged_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: aa8cc764-4c15-5bd4-b35e-04c04be3bd4f
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: b3417690-edba-5b33-8d8b-74dd6f555764
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity
+		dataType: string
+		lineageTag: 28ff9483-9563-553b-817f-3c1069bfb406
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 11643e0e-e239-522f-92b5-a600d7235c6a
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: d53960df-61a5-5d60-8387-271942b2c0b3
+		summarizeBy: sum
+		sourceColumn: assigned_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolution Notes'
+		dataType: string
+		lineageTag: bee38d35-77e4-5014-ac58-67178622b6a1
+		summarizeBy: none
+		sourceColumn: resolution_notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 9ccd0b06-8d56-5640-a865-7c0244ee2afb
+		summarizeBy: none
+		sourceColumn: resolved_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Referral Made'
+		dataType: boolean
+		lineageTag: e9c70173-5f0c-5c92-9fe0-3a4a973f1c4d
+		summarizeBy: none
+		sourceColumn: referral_made
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Grief Alerts' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\grief_alerts.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"alert_id", Int64.Type}, {"patient_id", Int64.Type}, {"family_member_id", Int64.Type}, {"flagged_date", type text}, {"source", type text}, {"reason", type text}, {"severity", type text}, {"status", type text}, {"assigned_to", type number}, {"resolution_notes", type text}, {"resolved_date", type datetime}, {"referral_made", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

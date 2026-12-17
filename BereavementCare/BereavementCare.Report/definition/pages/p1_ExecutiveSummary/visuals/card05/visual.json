@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "card05",
+  "position": {
+    "x": 856,
+    "y": 84,
+    "z": 9000,
+    "height": 96,
+    "width": 198,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grief Alerts"
+                    }
+                  },
+                  "Property": "Open Grief Alerts"
+                }
+              },
+              "queryRef": "Grief Alerts.Open Grief Alerts",
+              "nativeQueryRef": "Open Grief Alerts"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Open Grief Alerts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

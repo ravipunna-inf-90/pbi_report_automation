@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-17T08:36:51.376918+00:00",
+  "disclaimer": "This is a heuristic, rule-based PII/PHI detector: a first line of defence, NOT a HIPAA certification or a substitute for compliance sign-off. For real PHI workloads pair it with a vetted PHI-detection service and a legal/compliance review.",
+  "pii_flags": [
+    {
+      "table": "bereavement_plans",
+      "column": "patient_id",
+      "category": "mrn",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "contact_logs",
+      "column": "patient_id",
+      "category": "mrn",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "family_members",
+      "column": "patient_id",
+      "category": "mrn",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "family_members",
+      "column": "date_of_birth",
+      "category": "dob",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "family_members",
+      "column": "email",
+      "category": "email",
+      "method": "name+value",
+      "confidence": 0.98,
+      "masked": true
+    },
+    {
+      "table": "family_members",
+      "column": "phone",
+      "category": "phone",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "family_members",
+      "column": "mailing_address",
+      "category": "address",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "grief_alerts",
+      "column": "patient_id",
+      "category": "mrn",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "notification_log",
+      "column": "recipient_address",
+      "category": "address",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "user_patient_assignments",
+      "column": "patient_id",
+      "category": "mrn",
+      "method": "name",
+      "confidence": 0.85,
+      "masked": true
+    },
+    {
+      "table": "users",
+      "column": "email",
+      "category": "email",
+      "method": "name+value",
+      "confidence": 0.98,
+      "masked": true
+    }
+  ],
+  "pii_columns_hidden_in_model": [
+    "Contact Logs[Patient Id] (mrn)",
+    "Grief Alerts[Patient Id] (mrn)",
+    "Notification Log[Recipient Address] (address)",
+    "User Patient Assignments[Patient Id] (mrn)",
+    "User[Email] (email)",
+    "Family Member[Patient Id] (mrn)",
+    "Family Member[Date Of Birth] (dob)",
+    "Family Member[Email] (email)",
+    "Family Member[Phone] (phone)",
+    "Family Member[Mailing Address] (address)",
+    "Bereavement Plan[Patient Id] (mrn)"
+  ],
+  "ai_data_handling": {
+    "llm_provider": "none",
+    "raw_sample_values_sent": false,
+    "pii_values_sent": false,
+    "pii_samples_masked_before_any_prompt": true,
+    "label_values_of_non_pii_columns_sent": false,
+    "max_label_values_per_column": 15,
+    "credentials_sent": false
+  },
+  "row_level_security": [],
+  "audit_chain": {
+    "ok": true,
+    "rows": 8,
+    "legacy_unchained": 0,
+    "first_bad_id": null,
+    "reason": ""
+  }
+}
