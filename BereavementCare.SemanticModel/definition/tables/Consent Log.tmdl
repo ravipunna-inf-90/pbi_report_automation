@@ -1,0 +1,84 @@
+/// Fact table from consent_log
+table 'Consent Log'
+	lineageTag: e5bb6e6b-3d9f-5a2d-8548-26376992397c
+
+	/// Share of Consent Log rows where Granted = 'True'.
+	measure 'Consent Rate' = DIVIDE(CALCULATE(COUNTROWS('Consent Log'), 'Consent Log'[Granted] = TRUE()), COUNTROWS('Consent Log'), 0)
+		formatString: 0.0%
+		displayFolder: KPIs/Compliance
+		lineageTag: b981be89-2c7d-5919-bbfe-e5f62975aea5
+
+	column 'Consent Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 040fcc65-55ea-5549-a185-232b414b3f34
+		summarizeBy: none
+		sourceColumn: consent_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Family Member Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd108947-9d2d-59e2-9153-dc2fc8dde853
+		summarizeBy: none
+		sourceColumn: family_member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Consent Type'
+		dataType: string
+		lineageTag: b543c2cb-6028-5c3b-ae41-f647e0561fae
+		summarizeBy: none
+		sourceColumn: consent_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Granted
+		dataType: boolean
+		lineageTag: 521fd4a1-4ae7-527a-80ad-f754654ff32b
+		summarizeBy: none
+		sourceColumn: granted
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date'
+		dataType: string
+		lineageTag: 3791489b-2758-5757-aaf6-ef003e9ad79f
+		summarizeBy: none
+		sourceColumn: effective_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 3a9fecb0-c134-5339-b934-30b3a927a849
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recorded By'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ac3a48d-1956-5a04-acbb-1e1fbac87750
+		summarizeBy: sum
+		sourceColumn: recorded_by
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Consent Log' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\consent_log.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"consent_id", Int64.Type}, {"family_member_id", Int64.Type}, {"consent_type", type text}, {"granted", type logical}, {"effective_date", type text}, {"source", type text}, {"recorded_by", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

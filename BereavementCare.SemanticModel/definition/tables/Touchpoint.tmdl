@@ -1,0 +1,135 @@
+/// Dimension table from touchpoints
+table Touchpoint
+	lineageTag: 82f9e3f1-2807-5442-b8c3-f0748d5a9d4e
+
+	/// Share of Touchpoint rows where Status = 'completed'.
+	measure 'Touchpoint Completion Rate' = DIVIDE(CALCULATE(COUNTROWS('Touchpoint'), 'Touchpoint'[Status] = "completed"), COUNTROWS('Touchpoint'), 0)
+		formatString: 0.0%
+		displayFolder: KPIs/Executive Summary
+		lineageTag: 97259777-a583-539e-b8bf-6c4e52cf228f
+
+	/// Number of Touchpoint rows where Status = 'overdue'.
+	measure 'Overdue Touchpoints' = CALCULATE(COUNTROWS('Touchpoint'), 'Touchpoint'[Status] = "overdue") + 0
+		formatString: #,0
+		displayFolder: KPIs/Executive Summary
+		lineageTag: e5b62cd3-9d13-5093-9f8e-5b91425795e4
+
+	column 'Touchpoint Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8ca86d03-2379-5fda-9aad-4797f9ccd069
+		summarizeBy: none
+		sourceColumn: touchpoint_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f7bf09c4-e44b-540b-b780-1fa91ce39d38
+		summarizeBy: none
+		sourceColumn: plan_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Family Member Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b0f5b3e5-285f-52a4-9edf-a12f874cbe08
+		summarizeBy: none
+		sourceColumn: family_member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fbbff6a-affa-52f7-bc74-2aed18ee2b60
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Touch Type'
+		dataType: string
+		lineageTag: ae5bce8e-0eb6-5be4-b572-415580b560c5
+		summarizeBy: none
+		sourceColumn: touch_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scheduled Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 4582eaf2-dcf0-53d2-91ed-67a70b41c62b
+		summarizeBy: none
+		sourceColumn: scheduled_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due By Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: a4a11595-e91b-5623-8582-5e2520ccc4e2
+		summarizeBy: none
+		sourceColumn: due_by_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: e6118aa7-c0f9-580d-ba22-fea6dde4e783
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completed Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: a4537a8c-7de4-5fdb-9c15-883dc6ab7045
+		summarizeBy: none
+		sourceColumn: completed_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completed By'
+		dataType: string
+		lineageTag: 8e382db4-b6a0-5e52-a70a-221c5ae41c20
+		summarizeBy: none
+		sourceColumn: completed_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Generated Message Id'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 765fb341-4c27-553c-b92b-c7878ca827d0
+		summarizeBy: none
+		sourceColumn: generated_message_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 0b4109fd-fffc-529f-afaf-afdb14ea2a8f
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Touchpoint = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\touchpoints.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"touchpoint_id", Int64.Type}, {"plan_id", Int64.Type}, {"family_member_id", Int64.Type}, {"month_number", Int64.Type}, {"touch_type", type text}, {"scheduled_date", type datetime}, {"due_by_date", type datetime}, {"status", type text}, {"completed_date", type datetime}, {"completed_by", type text}, {"generated_message_id", type number}, {"notes", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
