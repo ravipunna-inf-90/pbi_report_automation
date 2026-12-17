@@ -1,0 +1,50 @@
+relationship 0539ebc1-dcbb-55a1-bfd7-882c7a771dd7
+	fromColumn: 'Consent Log'.'Family Member Id'
+	toColumn: 'Family Member'.'Family Member Id'
+
+relationship b7d3e760-adf4-5131-93d4-a9a04a30d51f
+	fromColumn: 'Contact Logs'.'Family Member Id'
+	toColumn: 'Family Member'.'Family Member Id'
+
+relationship 6005d4b6-a8eb-5fe8-bfc3-66db03eb987c
+	fromColumn: 'Generated Messages'.'Touchpoint Id'
+	toColumn: Touchpoint.'Touchpoint Id'
+
+relationship 67ea7c46-f134-59ee-959d-e07024b1c6f7
+	fromColumn: 'Grief Alerts'.'Family Member Id'
+	toColumn: 'Family Member'.'Family Member Id'
+
+relationship 72ab84d4-fc40-5d68-9997-ac794723cbde
+	fromColumn: 'Notification Log'.'Touchpoint Id'
+	toColumn: Touchpoint.'Touchpoint Id'
+
+relationship a1dcc2c0-3799-5352-b368-3db3470e31d0
+	fromColumn: 'Notification Log'.'Family Member Id'
+	toColumn: 'Family Member'.'Family Member Id'
+
+relationship fd8b3a90-8d3e-540a-b1e0-2773cc4222e3
+	fromColumn: 'Route Stops'.'Route Id'
+	toColumn: 'Visit Route'.'Route Id'
+
+relationship da555f8a-ed3e-59bf-b0fd-cef7e9424748
+	fromColumn: 'Route Stops'.'Family Member Id'
+	toColumn: 'Family Member'.'Family Member Id'
+
+relationship 21f7dda6-2815-5a93-9b5e-c3d47a6d43ef
+	fromColumn: 'User Patient Assignments'.'User Id'
+	toColumn: User.'User Id'
+
+relationship 0c4e08eb-e396-55bf-b0c4-703619a68e84
+	fromColumn: 'Bereavement Plan'.'Family Member Id'
+	toColumn: 'Family Member'.'Family Member Id'
+
+relationship 28f94c27-59ba-5768-9600-6482328a5c0f
+	isActive: false
+	fromColumn: Touchpoint.'Plan Id'
+	toColumn: 'Bereavement Plan'.'Plan Id'
+
+relationship a51d901a-b440-5e38-818f-d7f9746ed5ed
+	isActive: false
+	fromColumn: Touchpoint.'Family Member Id'
+	toColumn: 'Family Member'.'Family Member Id'
+

@@ -1,0 +1,212 @@
+/// Dimension table from family_members
+table 'Family Member'
+	lineageTag: b57a066a-a1fd-5020-8ee8-c79fc2ff419c
+
+	/// Number of rows in Family Member.
+	measure 'Total Family Members' = COUNTROWS('Family Member') + 0
+		formatString: #,0
+		displayFolder: KPIs/Executive Summary
+		lineageTag: d4b3b522-142d-50d8-a4df-2ba69a6ee8eb
+
+	/// Share of Family Member rows where Do Not Contact = 'True'.
+	measure 'Do Not Contact Rate' = DIVIDE(CALCULATE(COUNTROWS('Family Member'), 'Family Member'[Do Not Contact] = TRUE()), COUNTROWS('Family Member'), 0)
+		formatString: 0.0%
+		displayFolder: KPIs/Compliance
+		lineageTag: 12f880f9-78b5-5a4c-8a28-79c7fc1d3ca5
+
+	column 'Family Member Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: df2417c9-38f5-5fd6-b5a5-e25b25f132fd
+		summarizeBy: none
+		sourceColumn: family_member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Patient Id [PII/PHI: mrn - hidden, masked before any AI step]
+	column 'Patient Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 66eacce0-fb28-581b-ae44-61de82017d01
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: e3a8bbc9-66df-5cd2-b105-45e8c321dd92
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Relationship Type'
+		dataType: string
+		lineageTag: 4c1e9c1a-3e47-5955-9d31-2659d24b2b80
+		summarizeBy: none
+		sourceColumn: relationship_type
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date Of Birth [PII/PHI: dob - hidden, masked before any AI step]
+	column 'Date Of Birth'
+		dataType: dateTime
+		isHidden
+		formatString: dd-mmm-yyyy
+		lineageTag: 6a15bdf7-be9a-5b6d-bbea-8c4937d42f74
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Email [PII/PHI: email - hidden, masked before any AI step]
+	column Email
+		dataType: string
+		isHidden
+		lineageTag: 1f332f4a-6fd5-53c6-800f-c1331f0ba35e
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Phone [PII/PHI: phone - hidden, masked before any AI step]
+	column Phone
+		dataType: string
+		isHidden
+		lineageTag: f50688cc-0ba5-591b-96a1-2a44fed38487
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mailing Address [PII/PHI: address - hidden, masked before any AI step]
+	column 'Mailing Address'
+		dataType: string
+		isHidden
+		lineageTag: 5a5c3627-b01c-5a0d-91fa-6875a0f9e98e
+		summarizeBy: none
+		sourceColumn: mailing_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preferred Language'
+		dataType: string
+		lineageTag: ef8e641f-5406-5c27-827e-f4a3a1035b4a
+		summarizeBy: none
+		sourceColumn: preferred_language
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preferred Contact Channel'
+		dataType: string
+		lineageTag: 98b78e07-8a3c-5e05-a6a5-577d90396661
+		summarizeBy: none
+		sourceColumn: preferred_contact_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preferred Contact Time'
+		dataType: string
+		lineageTag: c911ef56-8680-52ff-b35b-446e2e53b5e2
+		summarizeBy: none
+		sourceColumn: preferred_contact_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Primary Contact'
+		dataType: boolean
+		lineageTag: 932a9d28-fba4-599e-a9bd-b2ebb5cffece
+		summarizeBy: none
+		sourceColumn: is_primary_contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Legal Next Of Kin'
+		dataType: boolean
+		lineageTag: d84b07ff-b009-5964-9444-b845c26328a6
+		summarizeBy: none
+		sourceColumn: is_legal_next_of_kin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Consent Sms'
+		dataType: boolean
+		lineageTag: 3ff30203-8a94-536f-aae5-941ef44eadac
+		summarizeBy: none
+		sourceColumn: consent_sms
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Consent Email'
+		dataType: boolean
+		lineageTag: f5bb2d58-b30f-5574-9d7b-d31d9e7c6adc
+		summarizeBy: none
+		sourceColumn: consent_email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Do Not Contact'
+		dataType: boolean
+		lineageTag: 0e28bd08-537c-5591-86f3-ee94b00df1b8
+		summarizeBy: none
+		sourceColumn: do_not_contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Do Not Contact Reason'
+		dataType: string
+		lineageTag: c30aa60b-a22a-5fbc-9b8c-1fd2abde6db4
+		summarizeBy: none
+		sourceColumn: do_not_contact_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Home Lat'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d3f2ebb2-847e-5d02-9877-61a7019afd94
+		summarizeBy: none
+		sourceColumn: home_lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Home Lng'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 673bcf62-c861-5230-9928-761896c3d4af
+		summarizeBy: none
+		sourceColumn: home_lng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created At'
+		dataType: string
+		lineageTag: ab7b1585-167e-578c-804e-f41863b4d623
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated At'
+		dataType: string
+		lineageTag: 9d57e62e-4a95-5c6f-817b-04d95e72c901
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Family Member' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\family_members.csv"), [Delimiter=",", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"family_member_id", Int64.Type}, {"patient_id", Int64.Type}, {"name", type text}, {"relationship_type", type text}, {"date_of_birth", type datetime}, {"email", type text}, {"phone", type text}, {"mailing_address", type text}, {"preferred_language", type text}, {"preferred_contact_channel", type text}, {"preferred_contact_time", type text}, {"is_primary_contact", type logical}, {"is_legal_next_of_kin", type logical}, {"consent_sms", type logical}, {"consent_email", type logical}, {"do_not_contact", type logical}, {"do_not_contact_reason", type text}, {"home_lat", type number}, {"home_lng", type number}, {"created_at", type text}, {"updated_at", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

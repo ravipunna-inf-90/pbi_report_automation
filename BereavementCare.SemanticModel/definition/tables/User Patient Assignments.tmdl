@@ -1,0 +1,64 @@
+/// Fact table from user_patient_assignments
+table 'User Patient Assignments'
+	lineageTag: 5f6c3020-e7f9-5f39-ae1f-1a12c3e3ad37
+
+	column 'Assignment Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 079b9cd0-56d0-5150-a303-e76590ef2ba2
+		summarizeBy: none
+		sourceColumn: assignment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b07a0543-0ae5-589f-8d68-9bab61fe567d
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Patient Id [PII/PHI: mrn - hidden, masked before any AI step]
+	column 'Patient Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a3e4a3db-df3b-5874-8859-e35d114fd12c
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 184ccbe5-8af6-5213-9fd5-94c9c4aa7c4f
+		summarizeBy: none
+		sourceColumn: assigned_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Primary'
+		dataType: boolean
+		lineageTag: 9c3395fa-bb9b-5403-ab20-d6778da6cbe4
+		summarizeBy: none
+		sourceColumn: is_primary
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'User Patient Assignments' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\user_patient_assignments.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"assignment_id", Int64.Type}, {"user_id", Int64.Type}, {"patient_id", Int64.Type}, {"assigned_date", type datetime}, {"is_primary", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
