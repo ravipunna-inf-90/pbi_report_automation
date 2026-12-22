@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Consent Log","Contact Logs","Generated Messages","Grief Alerts","Notification Log","Route Stops","User Patient Assignments","User","Visit Route","Family Member","Touchpoint","Bereavement Plan","KPI Definitions"]
+
+ref table 'Consent Log'
+ref table 'Contact Logs'
+ref table 'Generated Messages'
+ref table 'Grief Alerts'
+ref table 'Notification Log'
+ref table 'Route Stops'
+ref table 'User Patient Assignments'
+ref table User
+ref table 'Visit Route'
+ref table 'Family Member'
+ref table Touchpoint
+ref table 'Bereavement Plan'
+ref table 'KPI Definitions'
+

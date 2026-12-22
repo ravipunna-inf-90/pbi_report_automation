@@ -1,0 +1,123 @@
+/// Dimension table from touchpoints
+table Touchpoint
+	lineageTag: 34fbf966-8acd-5566-a960-1bb400653f25
+
+	column 'Touchpoint Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1b41d99d-2c74-5703-998d-ce0414ac11ee
+		summarizeBy: none
+		sourceColumn: touchpoint_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4462f54f-52e4-5477-8d1b-2dae7b10429b
+		summarizeBy: none
+		sourceColumn: plan_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Family Member Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ead281a0-b610-5136-b5e3-9b8e7422f230
+		summarizeBy: none
+		sourceColumn: family_member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bc48be7-9f7c-5301-8d1e-3bc128bf4675
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Touch Type'
+		dataType: string
+		lineageTag: 37a6787a-76b4-5915-9701-4749192c7217
+		summarizeBy: none
+		sourceColumn: touch_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scheduled Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 81acb9bf-ca20-5777-98f4-e878693a4ae3
+		summarizeBy: none
+		sourceColumn: scheduled_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due By Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 7cff75c3-7ea8-5041-935c-e7cae09e6d8f
+		summarizeBy: none
+		sourceColumn: due_by_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f0690781-6ca4-5b02-9ee6-546beb2404db
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completed Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: e96c1a81-f602-56fc-8ce3-3d1a3178c033
+		summarizeBy: none
+		sourceColumn: completed_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completed By'
+		dataType: string
+		lineageTag: 3a66562a-38fa-5e5a-9ea2-d860d7fe1106
+		summarizeBy: none
+		sourceColumn: completed_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Generated Message Id'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eed5574b-abae-5c10-ae78-4ccc6820b12f
+		summarizeBy: none
+		sourceColumn: generated_message_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 4da455e6-843d-546f-b884-e328bcca43d6
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Touchpoint = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\touchpoints.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"touchpoint_id", Int64.Type}, {"plan_id", Int64.Type}, {"family_member_id", Int64.Type}, {"month_number", Int64.Type}, {"touch_type", type text}, {"scheduled_date", type datetime}, {"due_by_date", type datetime}, {"status", type text}, {"completed_date", type datetime}, {"completed_by", type text}, {"generated_message_id", type number}, {"notes", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

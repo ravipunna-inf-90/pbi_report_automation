@@ -1,0 +1,106 @@
+/// Dimension table from bereavement_plans
+table 'Bereavement Plan'
+	lineageTag: 5a84f8f3-6609-581d-aa96-c6a96bfed178
+
+	column 'Plan Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2388157d-5631-5ce2-ae04-ff57a36f7a8f
+		summarizeBy: none
+		sourceColumn: plan_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Patient Id [PII/PHI: mrn - hidden, masked before any AI step]
+	column 'Patient Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: da9ff8c3-f412-59cb-945f-fba856cad546
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Family Member Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 05e551b7-3143-5f8d-ab6d-06b7c216d8be
+		summarizeBy: none
+		sourceColumn: family_member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 81386944-656f-5579-8765-ee30e8a2527c
+		summarizeBy: none
+		sourceColumn: created_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5675c991-0d1e-5f4b-90f8-01837c3edb3d
+		summarizeBy: none
+		sourceColumn: created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Level At Intake'
+		dataType: string
+		lineageTag: 115f0487-6418-503c-aecd-e05e0cbae6e6
+		summarizeBy: none
+		sourceColumn: risk_level_at_intake
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Services'
+		dataType: string
+		lineageTag: d7349ef7-3499-5117-a213-29c0922c1e67
+		summarizeBy: none
+		sourceColumn: planned_services
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan Status'
+		dataType: string
+		lineageTag: 101c7358-cb57-5ee7-a065-1297289f840f
+		summarizeBy: none
+		sourceColumn: plan_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Closure Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: d4a3e1f2-61b9-52ce-b623-4bb3e9caf66a
+		summarizeBy: none
+		sourceColumn: closure_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Closure Reason'
+		dataType: string
+		lineageTag: c7981bc1-4c08-514d-9d71-0018e7927011
+		summarizeBy: none
+		sourceColumn: closure_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bereavement Plan' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\bereavement_plans.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"plan_id", Int64.Type}, {"patient_id", Int64.Type}, {"family_member_id", Int64.Type}, {"created_date", type datetime}, {"created_by", Int64.Type}, {"risk_level_at_intake", type text}, {"planned_services", type text}, {"plan_status", type text}, {"closure_date", type datetime}, {"closure_reason", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

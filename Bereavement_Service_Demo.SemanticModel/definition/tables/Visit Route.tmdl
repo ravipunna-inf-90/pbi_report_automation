@@ -1,0 +1,44 @@
+/// Dimension table from visit_routes
+table 'Visit Route'
+	lineageTag: 378b1d0d-c43d-509b-b912-7f0357a7ee72
+
+	column 'Route Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ed6da8f-3c31-5abd-9f5d-bd7a283cf611
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Coordinator Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 06686f8d-0e2a-50af-b3e9-1d7556f0ffae
+		summarizeBy: none
+		sourceColumn: coordinator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Date'
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 9bb7c567-594c-542c-9335-96bcdf432d49
+		summarizeBy: none
+		sourceColumn: visit_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Visit Route' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\visit_routes.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"route_id", Int64.Type}, {"coordinator_id", Int64.Type}, {"visit_date", type datetime}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

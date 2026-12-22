@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Bereavement_Service_Demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "406138d9-2f71-9a1e-405a-7b1950d5aa40"
+  }
+}

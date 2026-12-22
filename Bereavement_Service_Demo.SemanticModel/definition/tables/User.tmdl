@@ -1,0 +1,76 @@
+/// Dimension table from users
+table User
+	lineageTag: 23da4b96-4010-5332-a607-1bd4a6d79db5
+
+	column 'User Id'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 778e5044-a68f-5301-817e-beeea6f8fb2a
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 40ab31ae-2ee3-5c6f-b209-eb20adea46c0
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Email [PII/PHI: email - hidden, masked before any AI step]
+	column Email
+		dataType: string
+		isHidden
+		lineageTag: ec94b445-e59a-5e32-81f0-1cdc7830b8ea
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: 54bbe183-7930-51e7-a41a-d5ed0c6ae9e7
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column Active
+		dataType: boolean
+		lineageTag: e71d3f6e-df1b-5b0c-99c4-dee56e4d0c0e
+		summarizeBy: none
+		sourceColumn: active
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Login'
+		dataType: string
+		lineageTag: d078983e-90c2-565e-b4df-b7e2138febfb
+		summarizeBy: none
+		sourceColumn: last_login
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mfa Enabled'
+		dataType: boolean
+		lineageTag: f4c73b89-dcdc-5a49-921b-bb42d7ee59bb
+		summarizeBy: none
+		sourceColumn: mfa_enabled
+
+		annotation SummarizationSetBy = Automatic
+
+	partition User = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\users.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"user_id", Int64.Type}, {"name", type text}, {"email", type text}, {"role", type text}, {"active", type logical}, {"last_login", type text}, {"mfa_enabled", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

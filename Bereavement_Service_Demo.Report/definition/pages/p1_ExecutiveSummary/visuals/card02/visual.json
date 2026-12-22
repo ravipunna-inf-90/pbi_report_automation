@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "card02",
+  "position": {
+    "x": 308.0,
+    "y": 84.0,
+    "z": 6000,
+    "height": 96.0,
+    "width": 280.0,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Consent Log"
+                    }
+                  },
+                  "Property": "Total Recorded By"
+                }
+              },
+              "queryRef": "Consent Log.Total Recorded By",
+              "nativeQueryRef": "Total Recorded By"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Recorded By'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

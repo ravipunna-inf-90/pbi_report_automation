@@ -1,0 +1,5 @@
+expression DataFolder = "data\projects\1\uploads" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: eefe2ddf-46e5-5b4d-a4d7-fe4711229af4
+
+	annotation PBI_ResultType = Text
+
