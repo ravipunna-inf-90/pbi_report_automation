@@ -1,0 +1,70 @@
+/// Dimension table from dim_campaigns
+table Campaign
+	lineageTag: e3be78c8-14d3-5123-af60-663ea4afb843
+
+	column 'Campaign Sk'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9519d203-d73b-53f1-8232-fddec5a52d94
+		summarizeBy: none
+		sourceColumn: campaign_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Campaign Id'
+		dataType: string
+		isHidden
+		lineageTag: 08097f15-5ef0-55df-b189-8f137147f6af
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Campaign Name'
+		dataType: string
+		lineageTag: d47406f8-37a1-5af9-b2fe-d224a8624227
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date Sk'
+		dataType: int64
+		formatString: 0
+		lineageTag: ddfe6384-8f0a-51ac-977d-04e745df58cd
+		summarizeBy: none
+		sourceColumn: start_date_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date Sk'
+		dataType: int64
+		formatString: 0
+		lineageTag: 27bf23a2-6f00-575f-835d-fb73e037654c
+		summarizeBy: none
+		sourceColumn: end_date_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Campaign Budget'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ef19caa-3e88-58e8-b4f6-025f8657cd8f
+		summarizeBy: none
+		sourceColumn: campaign_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Campaign = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_campaigns.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"campaign_sk", Int64.Type}, {"campaign_id", type text}, {"campaign_name", type text}, {"start_date_sk", Int64.Type}, {"end_date_sk", Int64.Type}, {"campaign_budget", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

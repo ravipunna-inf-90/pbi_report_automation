@@ -1,0 +1,8 @@
+/// Viewers see only Store rows whose Store Email is assigned to them in User[Email] (USERPRINCIPALNAME()).
+role 'Row Level Security'
+	modelPermission: read
+
+	tablePermission Store = 'Store'[Store Email] IN SELECTCOLUMNS(FILTER('User', 'User'[Email] = USERPRINCIPALNAME()), "k", 'User'[Email])
+
+	tablePermission User = 'User'[Email] = USERPRINCIPALNAME()
+

@@ -1,0 +1,76 @@
+/// Dimension table from dim_dates
+table 'Date Dimension'
+	lineageTag: 93e1647f-221c-5e25-9c9f-cf5089dd43f6
+
+	column 'Full Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd-mmm-yyyy
+		lineageTag: 7933f165-8a75-5bd1-a424-f14185f91e0d
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Sk'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f25ea353-1139-5a49-af6e-de3d3c894185
+		summarizeBy: none
+		sourceColumn: date_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 25562d70-c1d6-58b9-8ada-b9e0f691674e
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: b154e1a3-b78c-584a-a1cc-fd7397494bdd
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: string
+		lineageTag: 9ff353a5-c92a-5c62-a106-f15d06041434
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: 236b74ec-5b25-53bf-9820-1e3512661817
+		summarizeBy: none
+		sourceColumn: weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 99be4cc9-2821-5e31-8ed4-e36e7dad4215
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Dimension' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_dates.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"full_date", type datetime}, {"date_sk", Int64.Type}, {"year", type text}, {"month", type text}, {"day", type text}, {"weekday", type text}, {"quarter", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

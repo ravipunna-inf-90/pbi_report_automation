@@ -1,0 +1,79 @@
+/// Dimension table from dim_stores
+table Store
+	lineageTag: d990ff21-a1c2-58aa-b885-93299e9a1325
+
+	column 'Store Sk'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ea9577a-7b96-5134-9d60-a39b2fdeb33d
+		summarizeBy: none
+		sourceColumn: store_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Id'
+		dataType: string
+		isHidden
+		lineageTag: 7333c7f8-0581-5b9b-9445-22610677d045
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Name'
+		dataType: string
+		lineageTag: db1b67a0-f269-54fb-b1ed-dbe4fb923705
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Type'
+		dataType: string
+		lineageTag: f05d3196-81f5-501b-97b0-a7de5128885b
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Location'
+		dataType: string
+		lineageTag: da54d370-7066-5000-9aa8-7ade800f0463
+		summarizeBy: none
+		sourceColumn: store_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Manager Sk'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5d83240b-6b4c-57ff-a787-a5dca5acb373
+		summarizeBy: none
+		sourceColumn: store_manager_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Store Email [PII/PHI: email - hidden, masked before any AI step]
+	column 'Store Email'
+		dataType: string
+		isHidden
+		lineageTag: 9050f7ac-3754-54f3-8b5f-5e3c8e9f60a3
+		summarizeBy: none
+		sourceColumn: store_email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_stores.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"store_sk", Int64.Type}, {"store_id", type text}, {"store_name", type text}, {"store_type", type text}, {"store_location", type text}, {"store_manager_sk", Int64.Type}, {"store_email", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
