@@ -1,0 +1,50 @@
+/// Plain-language definition of every KPI in this report, including KPIs that could not be built and why.
+table 'KPI Definitions'
+	lineageTag: c7fa14f6-f197-55ed-80ef-7f4f8e6cfdd0
+
+	column KPI
+		dataType: string
+		lineageTag: 3ed5a7e3-6f2b-5f62-b161-b93306b35b06
+		summarizeBy: none
+		sourceColumn: [KPI]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Page
+		dataType: string
+		lineageTag: 27337cb3-9f9c-52e9-a190-239c62e39545
+		summarizeBy: none
+		sourceColumn: [Page]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Definition
+		dataType: string
+		lineageTag: 9ca29a15-59a0-5250-9f9b-e8f28ccce312
+		summarizeBy: none
+		sourceColumn: [Definition]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAX
+		dataType: string
+		lineageTag: 6138633e-c6a2-5a77-950b-cf0becf0de13
+		summarizeBy: none
+		sourceColumn: [DAX]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f2ae7413-2ea6-571a-b42e-325f0034e17e
+		summarizeBy: none
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Definitions' = calculated
+		mode: import
+		source = DATATABLE("KPI", STRING, "Page", STRING, "Definition", STRING, "DAX", STRING, "Status", STRING, {{"Total Revenue", "General", "Sum of revenue.", "SUM('Sales Normalized'[Total Amount])", "Available"}, {"Revenue PY", "General", "Total Revenue for the same period in the previous year.", "CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Date'[Date]))", "Available"}, {"Revenue YoY %", "General", "Year-over-year growth of Total Revenue.", "DIVIDE([Total Revenue] - [Revenue PY], [Revenue PY])", "Available"}, {"Revenue PM", "General", "Total Revenue for the previous month.", "CALCULATE([Total Revenue], DATEADD('Date'[Date], -1, MONTH))", "Available"}, {"Revenue MoM %", "General", "Month-over-month growth of Total Revenue.", "DIVIDE([Total Revenue] - [Revenue PM], [Revenue PM])", "Available"}, {"Revenue % of Total", "General", "Share of total Total Revenue across the current selection.", "DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED()))", "Available"}, {"Customer Rank", "General", "Customer rank by revenue within the current selection.", "IF(ISBLANK([Total Revenue]), BLANK(), RANKX(ALLSELECTED('Customer'[Residential Location]), [Total Revenue], , DESC, Dense))", "Available"}, {"Top 10 Customers Revenue", "General", "Total Revenue contributed by the top 10 items.", "SUMX(TOPN(10, ALLSELECTED('Customer'[Residential Location]), [Total Revenue], DESC), [Total Revenue])", "Available"}, {"Revenue_by_Location", "General", "Custom measure 'Revenue_by_Location'.", "CALCULATE([Total Revenue],ALLEXCEPT('Store','Store'[Store Location]))", "Available"}, {"Profit", "Executive Summary", "", "", "Unavailable: no column, table or label value in the selected tables matches 'profit'"}})
+
+	annotation PBI_ResultType = Table
+

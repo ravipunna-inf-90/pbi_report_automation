@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Sales Normalized","Customer","Product","Store","Salesperson","Campaign","Date Dimension","User","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Sales Normalized'
+ref table Customer
+ref table Product
+ref table Store
+ref table Salesperson
+ref table Campaign
+ref table 'Date Dimension'
+ref table User
+ref table Date
+ref table 'KPI Definitions'
+
+ref role 'Row Level Security'
+
