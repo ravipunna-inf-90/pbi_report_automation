@@ -23,6 +23,7 @@ table Campaign
 
 	column 'Campaign Name'
 		dataType: string
+		isHidden
 		lineageTag: d47406f8-37a1-5af9-b2fe-d224a8624227
 		summarizeBy: none
 		sourceColumn: campaign_name
@@ -31,6 +32,7 @@ table Campaign
 
 	column 'Start Date Sk'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: ddfe6384-8f0a-51ac-977d-04e745df58cd
 		summarizeBy: none
@@ -40,6 +42,7 @@ table Campaign
 
 	column 'End Date Sk'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 27bf23a2-6f00-575f-835d-fb73e037654c
 		summarizeBy: none
@@ -49,6 +52,7 @@ table Campaign
 
 	column 'Campaign Budget'
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 7ef19caa-3e88-58e8-b4f6-025f8657cd8f
 		summarizeBy: none

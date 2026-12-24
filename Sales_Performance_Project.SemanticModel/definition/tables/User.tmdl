@@ -4,7 +4,6 @@ table User
 
 	column 'Store Name'
 		dataType: string
-		isHidden
 		lineageTag: e4fa3baf-d7bd-5ee9-a930-9777eb99fff5
 		summarizeBy: none
 		sourceColumn: store_name
@@ -23,7 +22,6 @@ table User
 
 	column 'Contact Name'
 		dataType: string
-		isHidden
 		lineageTag: 43fcc36b-eba3-57b8-8139-870767997ed2
 		summarizeBy: none
 		sourceColumn: contact_name

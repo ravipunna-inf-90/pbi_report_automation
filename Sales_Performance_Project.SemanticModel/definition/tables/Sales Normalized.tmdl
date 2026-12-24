@@ -50,11 +50,6 @@ table 'Sales Normalized'
 		displayFolder: Ranking
 		lineageTag: 3b20c6bd-d012-52cd-98fe-31cc39663e3e
 
-	/// Custom measure 'Revenue_by_Location'.
-	measure Revenue_by_Location = CALCULATE([Total Revenue],ALLEXCEPT('Store','Store'[Store Location]))
-		displayFolder: Custom Measures
-		lineageTag: 25183bbb-cdbc-5c3f-a155-c71448ffc40c
-
 	column 'Sales Sk'
 		dataType: int64
 		isHidden
@@ -114,9 +109,7 @@ table 'Sales Normalized'
 		annotation SummarizationSetBy = Automatic
 
 	column 'Campaign Sk'
-		dataType: int64
-		isHidden
-		formatString: 0
+		dataType: string
 		lineageTag: 0e618397-0db7-5b6a-835f-7b3a4da6151f
 		summarizeBy: none
 		sourceColumn: campaign_sk
@@ -149,7 +142,7 @@ table 'Sales Normalized'
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "\fact_sales_normalized.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"sales_sk", Int64.Type}, {"sales_id", type text}, {"customer_sk", Int64.Type}, {"product_sk", Int64.Type}, {"store_sk", Int64.Type}, {"salesperson_sk", Int64.Type}, {"campaign_sk", Int64.Type}, {"sales_date", type datetime}, {"total_amount", type number}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Promoted, {{"sales_sk", Int64.Type}, {"sales_id", type text}, {"customer_sk", Int64.Type}, {"product_sk", Int64.Type}, {"store_sk", Int64.Type}, {"salesperson_sk", Int64.Type}, {"campaign_sk", type text}, {"sales_date", type datetime}, {"total_amount", type number}}, "en-US")
 				in
 				    Typed
 

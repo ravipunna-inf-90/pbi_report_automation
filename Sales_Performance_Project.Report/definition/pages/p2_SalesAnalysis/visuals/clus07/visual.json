@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "clus07",
   "position": {
-    "x": 646,
-    "y": 400,
+    "x": 646.0,
+    "y": 400.0,
     "z": 7000,
-    "height": 304,
-    "width": 618,
+    "height": 304.0,
+    "width": 618.0,
     "tabOrder": 7000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Salesperson.Salesperson Name",
-              "nativeQueryRef": "Salesperson Name",
-              "active": true
+              "nativeQueryRef": "Salesperson Name"
             }
           ]
         },
@@ -70,6 +69,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -91,7 +91,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

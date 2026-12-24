@@ -18,10 +18,6 @@ relationship e1351cc7-21e8-53ac-8382-815097bb91ef
 	fromColumn: 'Sales Normalized'.'Salesperson Sk'
 	toColumn: Salesperson.'Salesperson Sk'
 
-relationship b5a3f564-fba1-507b-a8a0-fd2cb763e328
-	fromColumn: 'Sales Normalized'.'Campaign Sk'
-	toColumn: Campaign.'Campaign Sk'
-
 relationship aa504398-4ca8-56e4-9a98-9ac5a0724e2f
 	fromColumn: 'Sales Normalized'.'Sales Date'
 	toColumn: 'Date Dimension'.'Full Date'

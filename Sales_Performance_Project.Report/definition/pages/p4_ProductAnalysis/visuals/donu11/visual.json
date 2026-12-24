@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "donu11",
   "position": {
-    "x": 646,
-    "y": 84,
+    "x": 646.0,
+    "y": 84.0,
     "z": 6000,
-    "height": 304,
-    "width": 618,
+    "height": 304.0,
+    "width": 618.0,
     "tabOrder": 6000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Product.Category",
-              "nativeQueryRef": "Category",
-              "active": true
+              "nativeQueryRef": "Category"
             }
           ]
         },
@@ -70,6 +69,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -91,7 +91,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }
