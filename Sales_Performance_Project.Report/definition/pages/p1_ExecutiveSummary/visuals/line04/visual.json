@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "clus02",
+  "name": "line04",
   "position": {
     "x": 16.0,
-    "y": 400.0,
-    "z": 4000,
-    "height": 304.0,
-    "width": 618.0,
-    "tabOrder": 4000
+    "y": 192.0,
+    "z": 8000,
+    "height": 512.0,
+    "width": 760.0,
+    "tabOrder": 8000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Product"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "Category"
+                  "Property": "Year Month"
                 }
               },
-              "queryRef": "Product.Category",
-              "nativeQueryRef": "Category"
+              "queryRef": "Date.Year Month",
+              "nativeQueryRef": "Year Month"
             }
           ]
         },
@@ -54,16 +54,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Sales Normalized"
+                    "Entity": "Date"
                   }
                 },
-                "Property": "Total Revenue"
+                "Property": "Year Month"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": true
@@ -84,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Revenue by Category'"
+                  "Value": "'Total Revenue by Month'"
                 }
               }
             }

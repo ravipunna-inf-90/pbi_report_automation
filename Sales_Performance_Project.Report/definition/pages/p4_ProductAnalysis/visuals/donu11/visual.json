@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "tabl08",
+  "name": "donu11",
   "position": {
-    "x": 16.0,
-    "y": 400.0,
+    "x": 646.0,
+    "y": 84.0,
     "z": 6000,
     "height": 304.0,
-    "width": 1248.0,
+    "width": 618.0,
     "tabOrder": 6000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "donutChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -23,12 +23,16 @@
                       "Entity": "Product"
                     }
                   },
-                  "Property": "Product Name"
+                  "Property": "Category"
                 }
               },
-              "queryRef": "Product.Product Name",
-              "nativeQueryRef": "Product Name"
-            },
+              "queryRef": "Product.Category",
+              "nativeQueryRef": "Category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -80,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Product Performance'"
+                  "Value": "'Category Contribution'"
                 }
               }
             }

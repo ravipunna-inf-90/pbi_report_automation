@@ -1,34 +1,38 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "chatch23",
+  "name": "clus10",
   "position": {
     "x": 16.0,
-    "y": 504.0,
-    "z": 6000,
-    "height": 300.0,
-    "width": 1248.0,
-    "tabOrder": 6000
+    "y": 84.0,
+    "z": 5000,
+    "height": 304.0,
+    "width": 618.0,
+    "tabOrder": 5000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Store"
+                      "Entity": "Product"
                     }
                   },
-                  "Property": "Store Location"
+                  "Property": "Category"
                 }
               },
-              "queryRef": "Store.Store Location",
-              "nativeQueryRef": "Store Location"
-            },
+              "queryRef": "Product.Category",
+              "nativeQueryRef": "Category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -80,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Revenue by Store Location'"
+                  "Value": "'Total Revenue by Category'"
                 }
               }
             }

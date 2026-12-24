@@ -1,38 +1,34 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "donu07",
+  "name": "tabl09",
   "position": {
-    "x": 646.0,
-    "y": 84.0,
-    "z": 5000,
+    "x": 728.0,
+    "y": 400.0,
+    "z": 6000,
     "height": 304.0,
-    "width": 618.0,
-    "tabOrder": 5000
+    "width": 536.0,
+    "tabOrder": 6000
   },
   "visual": {
-    "visualType": "donutChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Product"
+                      "Entity": "Customer"
                     }
                   },
-                  "Property": "Category"
+                  "Property": "Residential Location"
                 }
               },
-              "queryRef": "Product.Category",
-              "nativeQueryRef": "Category"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "queryRef": "Customer.Residential Location",
+              "nativeQueryRef": "Residential Location"
+            },
             {
               "field": {
                 "Measure": {
@@ -46,6 +42,34 @@
               },
               "queryRef": "Sales Normalized.Total Revenue",
               "nativeQueryRef": "Total Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Normalized"
+                    }
+                  },
+                  "Property": "Revenue % of Total"
+                }
+              },
+              "queryRef": "Sales Normalized.Revenue % of Total",
+              "nativeQueryRef": "Revenue % of Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Normalized"
+                    }
+                  },
+                  "Property": "Customer Rank"
+                }
+              },
+              "queryRef": "Sales Normalized.Customer Rank",
+              "nativeQueryRef": "Customer Rank"
             }
           ]
         }
@@ -84,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category Contribution'"
+                  "Value": "'Customer Contribution'"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p2_SalesAnalysissl1",
   "position": {
-    "x": 434.7,
+    "x": 330.0,
     "y": 16.0,
     "z": 2000,
     "height": 56.0,
-    "width": 410.7,
+    "width": 306.0,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Product"
                     }
                   },
-                  "Property": "Category"
+                  "Property": "Product Name"
                 }
               },
-              "queryRef": "Product.Category",
-              "nativeQueryRef": "Category"
+              "queryRef": "Product.Product Name",
+              "nativeQueryRef": "Product Name"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category'"
+                  "Value": "'Product Name'"
                 }
               }
             }

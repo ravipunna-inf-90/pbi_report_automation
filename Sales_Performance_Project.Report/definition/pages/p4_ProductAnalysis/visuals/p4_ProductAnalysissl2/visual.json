@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p4_ProductAnalysissl2",
   "position": {
-    "x": 853.3,
+    "x": 644.0,
     "y": 16.0,
     "z": 3000,
     "height": 56.0,
-    "width": 410.7,
+    "width": 306.0,
     "tabOrder": 3000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Salesperson"
+                      "Entity": "Product"
                     }
                   },
-                  "Property": "Salesperson Name"
+                  "Property": "Category"
                 }
               },
-              "queryRef": "Salesperson.Salesperson Name",
-              "nativeQueryRef": "Salesperson Name"
+              "queryRef": "Product.Category",
+              "nativeQueryRef": "Category"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Salesperson Name'"
+                  "Value": "'Category'"
                 }
               }
             }

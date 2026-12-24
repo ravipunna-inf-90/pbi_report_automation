@@ -1,34 +1,38 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "tabl05",
+  "name": "clus06",
   "position": {
-    "x": 728.0,
+    "x": 16.0,
     "y": 400.0,
-    "z": 5000,
+    "z": 6000,
     "height": 304.0,
-    "width": 536.0,
-    "tabOrder": 5000
+    "width": 618.0,
+    "tabOrder": 6000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Customer"
+                      "Entity": "Product"
                     }
                   },
-                  "Property": "Residential Location"
+                  "Property": "Category"
                 }
               },
-              "queryRef": "Customer.Residential Location",
-              "nativeQueryRef": "Residential Location"
-            },
+              "queryRef": "Product.Category",
+              "nativeQueryRef": "Category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -80,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer Contribution'"
+                  "Value": "'Total Revenue by Category'"
                 }
               }
             }

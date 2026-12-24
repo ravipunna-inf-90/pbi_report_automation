@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "clus04",
+  "name": "line05",
   "position": {
     "x": 16.0,
     "y": 84.0,
-    "z": 4000,
-    "height": 620.0,
-    "width": 700.0,
-    "tabOrder": 4000
+    "z": 5000,
+    "height": 304.0,
+    "width": 1248.0,
+    "tabOrder": 5000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Customer"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "Residential Location"
+                  "Property": "Year Month"
                 }
               },
-              "queryRef": "Customer.Residential Location",
-              "nativeQueryRef": "Residential Location"
+              "queryRef": "Date.Year Month",
+              "nativeQueryRef": "Year Month"
             }
           ]
         },
@@ -46,6 +46,20 @@
               },
               "queryRef": "Sales Normalized.Total Revenue",
               "nativeQueryRef": "Total Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Normalized"
+                    }
+                  },
+                  "Property": "Revenue PY"
+                }
+              },
+              "queryRef": "Sales Normalized.Revenue PY",
+              "nativeQueryRef": "Revenue PY"
             }
           ]
         }
@@ -54,16 +68,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Sales Normalized"
+                    "Entity": "Date"
                   }
                 },
-                "Property": "Total Revenue"
+                "Property": "Year Month"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": true
@@ -84,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top Customers by Total Revenue'"
+                  "Value": "'Monthly Total Revenue'"
                 }
               }
             }

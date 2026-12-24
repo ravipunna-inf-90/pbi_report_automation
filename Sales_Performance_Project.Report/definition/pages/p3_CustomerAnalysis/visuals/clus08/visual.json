@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "clus06",
+  "name": "clus08",
   "position": {
     "x": 16.0,
     "y": 84.0,
-    "z": 4000,
-    "height": 304.0,
-    "width": 618.0,
-    "tabOrder": 4000
+    "z": 5000,
+    "height": 620.0,
+    "width": 700.0,
+    "tabOrder": 5000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Product"
+                      "Entity": "Customer"
                     }
                   },
-                  "Property": "Category"
+                  "Property": "Residential Location"
                 }
               },
-              "queryRef": "Product.Category",
-              "nativeQueryRef": "Category"
+              "queryRef": "Customer.Residential Location",
+              "nativeQueryRef": "Residential Location"
             }
           ]
         },
@@ -84,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Revenue by Category'"
+                  "Value": "'Top Customers by Total Revenue'"
                 }
               }
             }
