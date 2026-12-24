@@ -1,0 +1,62 @@
+{
+  "name": "BrandTheme",
+  "dataColors": [
+    "#1F6FEB",
+    "#5B29E0",
+    "#D329E0",
+    "#E02975",
+    "#E05729",
+    "#E0D029",
+    "#79E029",
+    "#29E053"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1F24",
+  "tableAccent": "#1F6FEB",
+  "good": "#46A758",
+  "neutral": "#F5A524",
+  "bad": "#E5484D",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1B1F24"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#1B1F24"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#1F6FEB"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontSize": 12
+          }
+        ]
+      }
+    }
+  }
+}

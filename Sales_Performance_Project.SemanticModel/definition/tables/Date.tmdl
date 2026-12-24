@@ -1,0 +1,112 @@
+/// Calendar table generated from the fact table's date range (marked as date table).
+table Date
+	lineageTag: 05269440-52e1-5d1c-b676-b6ff53ee5586
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: 8e37db36-caed-5e3b-9cf5-9d7ae2d794f0
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 92e08cfd-e207-55ee-bc96-4f27c312653e
+		summarizeBy: none
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: e231bb38-d3db-52c0-a4cd-f637e2f91319
+		summarizeBy: none
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d9846fb9-adf8-5957-a8bb-4f1c55fdcf19
+		summarizeBy: none
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 125301d0-8014-56c7-9432-b3a78b310bdc
+		summarizeBy: none
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: f83b598d-407e-5e07-9321-a2feb94bbc8e
+		summarizeBy: none
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 464e5256-4725-50b4-9198-01f1813846c8
+		summarizeBy: none
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e241832-c4cd-58d7-b3a9-d6e85e5d81de
+		summarizeBy: none
+		sourceColumn: [Weekday No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: 6b932e56-bea7-5b3d-9a3f-ee264193c87b
+		summarizeBy: none
+		sourceColumn: [Weekday]
+		sortByColumn: 'Weekday No'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 1dfa8c8d-7974-5712-aa0b-f58602fb69e4
+
+		level Year
+			lineageTag: 2047cd4c-0371-561b-bfdd-1ab52a40eeba
+			column: Year
+
+		level Quarter
+			lineageTag: c01e216e-28d3-5009-b7e3-bea8ad7b01f8
+			column: Quarter
+
+		level 'Month Name'
+			lineageTag: 0e50d456-fe56-581d-9f2f-781b950787bf
+			column: 'Month Name'
+
+		level Day
+			lineageTag: 67b081ef-f1ec-528e-9b5a-82d22f3ccde5
+			column: Day
+
+	partition Date = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(DATE(YEAR(MIN('Sales Normalized'[Sales Date])),1,1), DATE(YEAR(MAX('Sales Normalized'[Sales Date])),12,31)), "Year", YEAR([Date]), "Quarter", "Q" & ROUNDUP(MONTH([Date]) / 3, 0), "Month No", MONTH([Date]), "Month Name", FORMAT([Date], "MMM"), "Year Month", FORMAT([Date], "yyyy-MM"), "Day", DAY([Date]), "Weekday No", WEEKDAY([Date], 2), "Weekday", FORMAT([Date], "ddd"))
+
+	annotation PBI_ResultType = Table
+
