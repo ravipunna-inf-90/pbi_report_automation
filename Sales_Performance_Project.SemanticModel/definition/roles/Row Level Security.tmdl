@@ -6,3 +6,5 @@ role 'Row Level Security'
 
 	tablePermission User = 'User'[Email] = USERPRINCIPALNAME()
 
+	annotation PBI_Id = 241d7daeb4b5463ba118b2e4b18975e0
+

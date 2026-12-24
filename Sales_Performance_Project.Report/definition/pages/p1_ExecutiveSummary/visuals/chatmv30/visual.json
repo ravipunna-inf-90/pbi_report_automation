@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "chatmv30",
   "position": {
-    "x": 16.0,
-    "y": 716.0,
+    "x": 16,
+    "y": 716,
     "z": 9000,
-    "height": 320.0,
-    "width": 1248.0,
+    "height": 320,
+    "width": 1248,
     "tabOrder": 9000
   },
   "visual": {

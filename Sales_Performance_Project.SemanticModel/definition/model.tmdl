@@ -6,7 +6,9 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Sales Normalized","Customer","Product","Store","Salesperson","Campaign","Date Dimension","User","Date","KPI Definitions"]
+annotation PBI_QueryOrder = ["Sales Normalized","Customer","Product","Store","Salesperson","Campaign","Date Dimension","User","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table 'Sales Normalized'
 ref table Customer

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_SalesAnalysissl3",
   "position": {
-    "x": 958.0,
-    "y": 16.0,
+    "x": 958,
+    "y": 16,
     "z": 4000,
-    "height": 56.0,
-    "width": 306.0,
+    "height": 56,
+    "width": 306,
     "tabOrder": 4000
   },
   "visual": {
@@ -27,13 +27,28 @@
                 }
               },
               "queryRef": "Salesperson.Salesperson Name",
-              "nativeQueryRef": "Salesperson Name"
+              "nativeQueryRef": "Salesperson Name",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -56,20 +71,6 @@
         }
       ]
     },
-    "objects": {
-      "data": [
-        {
-          "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }
