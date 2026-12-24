@@ -1,0 +1,44 @@
+/// Dimension table from dim_user
+table User
+	lineageTag: 400d1823-f723-5ff2-9071-44f27495c3be
+
+	column 'Store Name'
+		dataType: string
+		isHidden
+		lineageTag: e4fa3baf-d7bd-5ee9-a930-9777eb99fff5
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Email [PII/PHI: email - hidden, masked before any AI step]
+	column Email
+		dataType: string
+		isHidden
+		lineageTag: e8a78eb3-abc4-56ca-9a98-36d017db6789
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contact Name'
+		dataType: string
+		isHidden
+		lineageTag: 43fcc36b-eba3-57b8-8139-870767997ed2
+		summarizeBy: none
+		sourceColumn: contact_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition User = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_user.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"store_name", type text}, {"email", type text}, {"contact_name", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
