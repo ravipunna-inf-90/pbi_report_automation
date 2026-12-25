@@ -1,0 +1,30 @@
+table dim_customer
+	lineageTag: ed7aa753-e987-466e-b5cd-363a73dc5023
+
+	column Cust_Segment
+		dataType: string
+		lineageTag: 0f3590d5-1b9d-45c8-b4bb-3ef4c9d45ec6
+		summarizeBy: none
+		sourceColumn: Cust_Segment
+
+	column Customer
+		dataType: string
+		lineageTag: 44829f32-a317-4fb8-9f2d-07e15243a5f2
+		summarizeBy: none
+		sourceColumn: Customer
+
+	column Cust_id
+		dataType: string
+		lineageTag: 6eb282cc-714c-40f2-b4bf-dd09d9b17d57
+		summarizeBy: none
+		sourceColumn: Cust_id
+
+	partition dim_customer = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [Cust_Segment = Text.Type, Customer = Text.Type, Cust_id = Text.Type], {
+					
+				})
+			in
+				Source

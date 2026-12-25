@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "f4e4df35",
+  "position": {
+    "x": 1070,
+    "y": 20,
+    "z": 5,
+    "height": 100,
+    "width": 200,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_production"
+                    }
+                  },
+                  "Property": "Product Sub-Category"
+                }
+              },
+              "queryRef": "dim_production.Product Sub-Category",
+              "nativeQueryRef": "Product Sub-Category",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": true,
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Product Sub-Category (multi)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
