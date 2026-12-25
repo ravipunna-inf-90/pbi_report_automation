@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p5_KPIDefinitionstb",
   "position": {
-    "x": 16.0,
-    "y": 16.0,
+    "x": 16,
+    "y": 16,
     "z": 1000,
-    "height": 688.0,
-    "width": 1248.0,
+    "height": 688,
+    "width": 1248,
     "tabOrder": 1000
   },
   "visual": {

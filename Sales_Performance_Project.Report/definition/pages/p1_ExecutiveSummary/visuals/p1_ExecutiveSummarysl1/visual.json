@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_ExecutiveSummarysl1",
   "position": {
-    "x": 330.0,
-    "y": 16.0,
+    "x": 295.57795522974209,
+    "y": 3.6193219007723521,
     "z": 2000,
-    "height": 56.0,
-    "width": 306.0,
+    "height": 80.831522450582526,
+    "width": 305.22948029846839,
     "tabOrder": 2000
   },
   "visual": {
@@ -27,13 +27,41 @@
                 }
               },
               "queryRef": "Product.Product Name",
-              "nativeQueryRef": "Product Name"
+              "nativeQueryRef": "Product Name",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -56,20 +84,6 @@
         }
       ]
     },
-    "objects": {
-      "data": [
-        {
-          "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }

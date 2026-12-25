@@ -4,3 +4,5 @@ role 'Row Level Security'
 
 	tablePermission Campaign = 'Campaign'[Campaign Sk] = USERPRINCIPALNAME()
 
+	annotation PBI_Id = a66750bb62334f4ea08a07e6464a083e
+
