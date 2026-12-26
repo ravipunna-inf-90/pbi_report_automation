@@ -1,8 +1,0 @@
-/// Viewers see only Campaign rows whose Campaign Sk is assigned to them in Campaign[Campaign Sk] (USERPRINCIPALNAME()).
-role 'Row Level Security'
-	modelPermission: read
-
-	tablePermission Campaign = 'Campaign'[Campaign Sk] = USERPRINCIPALNAME()
-
-	annotation PBI_Id = a66750bb62334f4ea08a07e6464a083e
-
