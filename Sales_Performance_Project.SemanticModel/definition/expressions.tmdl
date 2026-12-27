@@ -1,5 +1,0 @@
-expression DataFolder = "D:\POC\PBI_Automation\pbi_platform\data\projects\2\uploads" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 6ab435c2-43cf-590d-b388-c1763bbee3a3
-
-	annotation PBI_ResultType = Text
-
