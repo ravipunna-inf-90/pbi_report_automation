@@ -1,0 +1,22 @@
+{
+  "name": "sample_1Theme",
+  "dataColors": [
+    "#2563EB",
+    "#0EA5E9",
+    "#F59E0B",
+    "#64748B",
+    "#22C55E",
+    "#EF4444"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#2563EB",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI"
+    },
+    "title": {
+      "fontFace": "Segoe UI"
+    }
+  }
+}

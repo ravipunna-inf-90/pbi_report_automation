@@ -1,0 +1,23 @@
+relationship 560c94ab-eb60-4080-a7bf-08247df11c7e
+	fromColumn: fact_sales.Location_id
+	toColumn: dim_location.Location_id
+
+relationship 5a518b54-a4c3-4792-847c-891c0b492a71
+	fromColumn: fact_sales.Prod_id
+	toColumn: dim_production.Prod_id
+
+relationship 4d7cd040-dff4-4207-b4f8-972d9a0b6c5e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.Date
+	toColumn: LocalDateTable_5640388c-9eeb-4fa1-a517-59a82e1aa0c3.Date
+
+relationship 1c437f59-39e8-4508-80d0-eb81097b198a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sales.'Order Date'
+	toColumn: LocalDateTable_8fa0e4a6-0283-45a7-b11d-aa5c6fafa170.Date
+
+relationship 6c584154-cdbc-4080-9d43-12678ea2db11
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sales.'Ship Date'
+	toColumn: LocalDateTable_fc0643a7-362e-4eb1-b795-5accff5af299.Date
+
