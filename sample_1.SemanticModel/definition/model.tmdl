@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_customer","dim_location","dim_production","fact_sales","dim_date"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_customer
+ref table dim_location
+ref table dim_production
+ref table fact_sales
+ref table dim_date
+ref table DateTableTemplate_04d5c6b7-03d1-466c-905e-73923ebc14fa
+ref table LocalDateTable_5640388c-9eeb-4fa1-a517-59a82e1aa0c3
+ref table LocalDateTable_8fa0e4a6-0283-45a7-b11d-aa5c6fafa170
+ref table LocalDateTable_fc0643a7-362e-4eb1-b795-5accff5af299
+
