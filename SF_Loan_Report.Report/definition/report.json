@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
   "themeCollection": {
     "customTheme": {
-      "name": "SF_Loan_ReportTheme",
+      "name": "SF_Loan_ReportTheme46784565365815756.json",
       "reportVersionAtImport": {
-        "visual": "3.0.0",
-        "page": "3.0.0",
-        "report": "3.0.0"
+        "visual": "2.4.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
       },
       "type": "RegisteredResources"
     }
@@ -17,8 +17,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "SF_Loan_ReportTheme",
-          "path": "SF_Loan_ReportTheme",
+          "name": "SF_Loan_ReportTheme46784565365815756.json",
+          "path": "SF_Loan_ReportTheme46784565365815756.json",
           "type": "CustomTheme"
         }
       ]
