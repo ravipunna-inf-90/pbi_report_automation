@@ -1,0 +1,36 @@
+relationship 94da286e-b1c3-4835-8118-fbb77baf2cd4
+	fromColumn: 'FINANCE_DB.LOANS.FACT_LOAN'.DIM_LOAN_ID
+	toColumn: 'FINANCE_DB.LOANS.DIM_LOAN_DTL'.DIM_LOAN_ID
+
+relationship 98f2cbef-8e6f-487b-b562-9cb5b2a1f117
+	fromColumn: 'FINANCE_DB.LOANS.FACT_LOAN'.STATE_CODE
+	toColumn: 'FINANCE_DB.LOANS.DIM_STATE'.STATE_CODE
+
+relationship c5077c37-31a7-4e14-b4ce-8d3247c95189
+	fromColumn: 'FINANCE_DB.LOANS.FACT_LOAN'.BORROWER_ID
+	toColumn: 'FINANCE_DB.LOANS.DIM_BORROWER'.BORROWER_ID
+
+relationship 20e8cd5b-829f-44ce-980d-7821ab06ca62
+	fromColumn: 'FINANCE_DB.LOANS.FACT_LOAN'.ISSUE_DATE_ID
+	toColumn: 'FINANCE_DB.LOANS.DIM_DATE'.DATEKEY
+
+relationship 37612ab6-7089-4076-a446-12d78e8821fd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FINANCE_DB.LOANS.DIM_DATE'.DATEKEY
+	toColumn: LocalDateTable_b00aa3ba-4866-40a6-8c7c-142da916067b.Date
+
+relationship c13685a5-97da-4051-a2b6-9308ccea2c95
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FINANCE_DB.LOANS.FACT_LOAN'.LAST_PAYMENT_DATE_ID
+	toColumn: LocalDateTable_b1da6b92-f39a-494e-959c-546ceaea4d21.Date
+
+relationship d3f755a0-e2cc-4741-9823-164c6fc2b480
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FINANCE_DB.LOANS.FACT_LOAN'.NEXT_PAYMENT_DATE_ID
+	toColumn: LocalDateTable_ade2bc17-1d74-49bd-aee1-b4abe2f637a5.Date
+
+relationship e15ea2c6-7be6-4497-8cd2-f674af15b9b6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FINANCE_DB.LOANS.FACT_LOAN'.LAST_CREDIT_PULL_DATE_ID
+	toColumn: LocalDateTable_2f8e2b22-be21-40ef-823e-f007486dd80e.Date
+

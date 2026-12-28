@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "553e0802",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 420,
+    "width": 760,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FINANCE_DB.LOANS.DIM_BORROWER"
+                    }
+                  },
+                  "Property": "EMP_LENGTH"
+                }
+              },
+              "queryRef": "FINANCE_DB.LOANS.DIM_BORROWER.EMP_LENGTH",
+              "nativeQueryRef": "EMP_LENGTH",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FINANCE_DB.LOANS.DIM_BORROWER"
+                    }
+                  },
+                  "Property": "HOME_OWNERSHIP"
+                }
+              },
+              "queryRef": "FINANCE_DB.LOANS.DIM_BORROWER.HOME_OWNERSHIP",
+              "nativeQueryRef": "HOME_OWNERSHIP",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FINANCE_DB.LOANS.FACT_LOAN"
+                    }
+                  },
+                  "Property": "Total Loan Amt"
+                }
+              },
+              "queryRef": "FINANCE_DB.LOANS.FACT_LOAN.Total Loan Amt",
+              "nativeQueryRef": "Total Loan Amt",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Revenue by EMP_LENGTH and HOME_OWNERSHIP'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

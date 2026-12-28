@@ -1,0 +1,74 @@
+table 'FINANCE_DB.LOANS.DIM_STATE'
+	lineageTag: 65b80faf-58f5-40da-a9cd-9a1df06ef984
+
+	column STATE_CODE
+		dataType: string
+		lineageTag: 3e18560b-74ec-4c64-a45e-f38eda0eebe4
+		summarizeBy: none
+		sourceColumn: STATE_CODE
+
+	column STATE_NAME
+		dataType: string
+		lineageTag: dcfffe11-067a-44c0-a2bc-7188a96f96be
+		summarizeBy: none
+		sourceColumn: STATE_NAME
+
+	partition 'FINANCE_DB.LOANS.DIM_STATE' = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [STATE_CODE = Text.Type, STATE_NAME = Text.Type], {
+						{"GA", "Georgia"},
+						{"CA", "California"},
+						{"TX", "Texas"},
+						{"IL", "Illinois"},
+						{"PA", "Pennsylvania"},
+						{"FL", "Florida"},
+						{"MI", "Michigan"},
+						{"RI", "Rhode Island"},
+						{"NY", "New York"},
+						{"MD", "Maryland"},
+						{"WI", "Wisconsin"},
+						{"NV", "Nevada"},
+						{"UT", "Utah"},
+						{"WA", "Washington"},
+						{"NH", "New Hampshire"},
+						{"HI", "Hawaii"},
+						{"MA", "Massachusetts"},
+						{"OK", "Oklahoma"},
+						{"NJ", "New Jersey"},
+						{"OH", "Ohio"},
+						{"AZ", "Arizona"},
+						{"CT", "Connecticut"},
+						{"MN", "Minnesota"},
+						{"CO", "Colorado"},
+						{"TN", "Tennessee"},
+						{"VA", "Virginia"},
+						{"MO", "Missouri"},
+						{"DE", "Delaware"},
+						{"NM", "New Mexico"},
+						{"LA", "Louisiana"},
+						{"AR", "Arkansas"},
+						{"KY", "Kentucky"},
+						{"NC", "North Carolina"},
+						{"SC", "South Carolina"},
+						{"WV", "West Virginia"},
+						{"KS", "Kansas"},
+						{"WY", "Wyoming"},
+						{"OR", "Oregon"},
+						{"AL", "Alabama"},
+						{"VT", "Vermont"},
+						{"MS", "Mississippi"},
+						{"DC", "District of Columbia"},
+						{"MT", "Montana"},
+						{"SD", "South Dakota"},
+						{"AK", "Alaska"},
+						{"IN", "Indiana"},
+						{"ME", "Maine"},
+						{"ID", "Idaho"},
+						{"NE", "Nebraska"},
+						{"IA", "Iowa"}
+					})
+				in
+					Source
+
