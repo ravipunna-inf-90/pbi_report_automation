@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SF_Loan_Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1a3f91e2-226d-8bfe-41b5-0b027cc4379a"
+  }
+}
