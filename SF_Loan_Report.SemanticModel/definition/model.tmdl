@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FINANCE_DB.LOANS.DIM_BORROWER","FINANCE_DB.LOANS.DIM_DATE","FINANCE_DB.LOANS.DIM_LOAN_DTL","FINANCE_DB.LOANS.DIM_STATE","FINANCE_DB.LOANS.FACT_LOAN"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'FINANCE_DB.LOANS.DIM_BORROWER'
+ref table 'FINANCE_DB.LOANS.DIM_DATE'
+ref table 'FINANCE_DB.LOANS.DIM_LOAN_DTL'
+ref table 'FINANCE_DB.LOANS.DIM_STATE'
+ref table 'FINANCE_DB.LOANS.FACT_LOAN'
+ref table DateTableTemplate_c5160b35-57eb-436b-a3d9-a03d8257c83f
+ref table LocalDateTable_b00aa3ba-4866-40a6-8c7c-142da916067b
+ref table LocalDateTable_b1da6b92-f39a-494e-959c-546ceaea4d21
+ref table LocalDateTable_ade2bc17-1d74-49bd-aee1-b4abe2f637a5
+ref table LocalDateTable_2f8e2b22-be21-40ef-823e-f007486dd80e
+
